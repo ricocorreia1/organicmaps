@@ -14,6 +14,9 @@ import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.LifecycleOwner;
 import app.organicmaps.MwmApplication;
 import app.organicmaps.R;
+import app.organicmaps.flight.FlightRouting;
+import app.organicmaps.sdk.Framework;
+import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.routing.RoutingInfo;
 import app.organicmaps.sdk.sound.TtsPlayer;
 import app.organicmaps.sdk.util.StringUtils;
@@ -276,10 +279,19 @@ public class NavMenu implements DefaultLifecycleObserver
   public void update(@NonNull RoutingInfo info)
   {
     updateSpeedView(info);
-    updateTime(info.totalTimeInSeconds);
+    updateTime(getRemainingSeconds(info));
     mDistanceValue.setText(info.distToTarget.mDistanceStr);
     mDistanceUnits.setText(info.distToTarget.getUnitsStr(mActivity.getApplicationContext()));
     mRouteProgress.setProgressCompat((int) info.completionPercent, true);
+  }
+
+  private int getRemainingSeconds(@NonNull RoutingInfo info)
+  {
+    // A flight follows the straight-line route, for which the core has no time estimate.
+    final Location last = MwmApplication.from(mActivity).getLocationHelper().getSavedLocation();
+    if (last == null || !RoutingController.get().isRulerRouterType())
+      return info.totalTimeInSeconds;
+    return FlightRouting.estimateRemainingSeconds(last, Framework.nativeGetRoutePoints());
   }
 
   public interface NavMenuListener

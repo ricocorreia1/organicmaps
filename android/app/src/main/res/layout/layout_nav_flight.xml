@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Extra numbers of a followed flight, laid out like layout_nav_bottom_numbers. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:id="@+id/nav_flight_row"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:paddingBottom="@dimen/margin_half"
+  android:gravity="center_vertical"
+  android:orientation="horizontal"
+  android:visibility="gone"
+  tools:visibility="visible">
+
+  <LinearLayout style="@style/FlightNav.Cell">
+    <TextView
+      android:id="@+id/flight_altitude"
+      style="@style/FlightNav.Value"
+      tools:text="10.668" />
+    <TextView
+      android:id="@+id/flight_altitude_secondary"
+      style="@style/FlightNav.Units"
+      tools:text="m · 35.000 ft" />
+  </LinearLayout>
+
+  <LinearLayout style="@style/FlightNav.Cell">
+    <TextView
+      android:id="@+id/flight_track"
+      style="@style/FlightNav.Value"
+      tools:text="354°" />
+    <TextView
+      android:id="@+id/flight_track_secondary"
+      style="@style/FlightNav.Units"
+      tools:text="rumo N" />
+  </LinearLayout>
+
+  <LinearLayout style="@style/FlightNav.Cell">
+    <TextView
+      android:id="@+id/flight_vs"
+      style="@style/FlightNav.Value"
+      tools:text="↑ 10,0" />
+    <TextView
+      android:id="@+id/flight_vs_secondary"
+      style="@style/FlightNav.Units"
+      tools:text="m/s · 1.950 ft/min" />
+  </LinearLayout>
+</LinearLayout>

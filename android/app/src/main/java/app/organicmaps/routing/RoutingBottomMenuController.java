@@ -25,6 +25,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import app.organicmaps.MwmActivity;
 import app.organicmaps.R;
+import app.organicmaps.flight.FlightRouting;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.bookmarks.data.DistanceAndAzimut;
 import app.organicmaps.sdk.routing.FollowTrackResult;
@@ -316,7 +317,9 @@ final class RoutingBottomMenuController
   {
     refreshManageRoute();
     UiUtils.hide(mError, mTimeVehicle, mTimeElevationLine, mAltitudeChart);
-    setStartState(StartState.DISABLED);
+    // A straight line can only be followed as a flight.
+    final boolean flight = FlightRouting.isAirplaneRouter(mContext);
+    setStartState(flight ? StartState.ENABLED : StartState.DISABLED);
     hideAltitudeChartAndRoutingDetails();
     UiUtils.show(mAltitudeChartFrame, mTimeRuler);
 
@@ -334,6 +337,12 @@ final class RoutingBottomMenuController
       UiUtils.hide(mTransitTime, mTransitRecyclerView); // Show only distance between start and finish
     mTimeRuler.setText(mContext.getString(R.string.placepage_distance) + ": " + totalLength.mDistanceStr + " "
                        + totalLength.getUnitsStr(mContext));
+    if (flight)
+    {
+      final int seconds = FlightRouting.estimateFlightSeconds(FlightRouting.getRouteLengthMeters(points));
+      mTimeRuler.append(
+          "  ·  " + mContext.getString(R.string.flight_time_estimate, StringUtils.nativeFormatRoutingDuration(seconds)));
+    }
     notifyVisibilityChanged();
   }
 

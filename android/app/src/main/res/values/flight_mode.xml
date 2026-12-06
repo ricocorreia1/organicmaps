@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kept apart from strings.xml, which is regenerated from data/strings. -->
+<resources>
+  <!-- Captions shown under a value that is not known yet. -->
+  <string name="flight_altitude">altitude</string>
+  <string name="flight_track">track</string>
+  <string name="flight_vertical_speed">vertical speed</string>
+  <!-- Units under the altitude in meters; the parameter is the altitude in feet. -->
+  <string name="flight_altitude_units">m · %1$s ft</string>
+  <!-- Caption under the track in degrees; the parameter is the cardinal point. -->
+  <string name="flight_track_units">track %1$s</string>
+  <!-- Units under the vertical speed in m/s; the parameter is the vertical speed in feet per minute. -->
+  <string name="flight_vertical_speed_units">m/s · %1$s ft/min</string>
+  <!-- Estimated duration of a planned flight. -->
+  <string name="flight_time_estimate">≈ %1$s flight</string>
+  <string name="flight_no_value" translatable="false">—</string>
+  <string name="flight_unit_degrees" translatable="false">%1$d°</string>
+  <!-- Clockwise from north, 45° apart. -->
+  <string-array name="flight_cardinal_points">
+    <item>N</item>
+    <item>NE</item>
+    <item>E</item>
+    <item>SE</item>
+    <item>S</item>
+    <item>SW</item>
+    <item>W</item>
+    <item>NW</item>
+  </string-array>
+
+  <style name="FlightNav" />
+  <style name="FlightNav.Cell">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:gravity">center</item>
+    <item name="android:orientation">vertical</item>
+  </style>
+  <style name="FlightNav.Value">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:lines">1</item>
+    <item name="android:textAppearance">@style/MwmTextAppearance.NavMenu.Number</item>
+  </style>
+  <style name="FlightNav.Units">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:lines">1</item>
+    <item name="android:textAppearance">@style/MwmTextAppearance.NavMenu.Number.Dimension</item>
+  </style>
+</resources>

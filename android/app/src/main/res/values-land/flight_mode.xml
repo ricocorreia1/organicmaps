@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <!-- The navigation panel is narrow in landscape: there is no room for the feet per minute. -->
+  <string name="flight_vertical_speed_units" tools:ignore="StringFormatCount,StringFormatMatches">m/s</string>
+</resources>

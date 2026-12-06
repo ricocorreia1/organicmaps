@@ -60,6 +60,7 @@ import app.organicmaps.downloader.OnmapDownloader;
 import app.organicmaps.editor.EditorActivity;
 import app.organicmaps.editor.FeatureCategoryActivity;
 import app.organicmaps.editor.OsmLoginActivity;
+import app.organicmaps.flight.FlightNavPanel;
 import app.organicmaps.help.HelpActivity;
 import app.organicmaps.intent.Factory;
 import app.organicmaps.intent.IntentProcessor;
@@ -175,6 +176,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private PlacePageViewModel mPlacePageViewModel;
   private SearchPageViewModel mSearchPageViewModel;
   private MapButtonsViewModel mMapButtonsViewModel;
+  private FlightNavPanel mFlightNavPanel;
   private MapButtonsController.LayoutMode mPreviousMapLayoutMode;
 
   @Nullable
@@ -544,6 +546,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     // We don't need to manually handle removing the observers it follows the activity lifecycle
     mMapButtonsViewModel.getBottomButtonsHeight().observe(this, this::onMapBottomButtonsHeightChange);
     mMapButtonsViewModel.getLayoutMode().observe(this, this::initNavigationButtons);
+    mFlightNavPanel = new FlightNavPanel(findViewById(R.id.nav_flight_row));
     // Bridge search-active state into RoutingPlanViewModel so the routing sheet hides under the search
     // bottom sheet. RoutingPlanFragment stays decoupled from SearchPageViewModel; the activity is the
     // single place that knows about both subsystems.
@@ -1687,6 +1690,8 @@ public class MwmActivity extends BaseMwmFragmentActivity
       return;
 
     mNavigationController.update(Framework.nativeGetRouteFollowingInfo());
+    // A followed straight-line route is a flight.
+    mFlightNavPanel.update(routing.isRulerRouterType() ? location : null);
   }
 
   @Override

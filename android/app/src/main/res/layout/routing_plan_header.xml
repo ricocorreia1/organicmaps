@@ -48,6 +48,11 @@
         android:id="@+id/ruler"
         style="@style/MwmWidget.RoutingToolbarCell"
         android:button="@drawable/ic_ruler_route" />
+
+      <app.organicmaps.widget.RoutingToolbarButton
+        android:id="@+id/airplane"
+        style="@style/MwmWidget.RoutingToolbarCell"
+        android:button="@drawable/ic_flight" />
     </RadioGroup>
 
   </FrameLayout>

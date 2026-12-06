@@ -18,6 +18,7 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import app.organicmaps.R;
+import app.organicmaps.flight.FlightRouting;
 import app.organicmaps.maplayer.MapButtonsController;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.Router;
@@ -48,6 +49,7 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
   private View mReverseRouteBtn;
   private View mTransitButton;
   private View mRulerButton;
+  private View mAirplaneButton;
   private View mFrame;
   private View mRoutingRoot;
   private View mRoutingBottomContainer;
@@ -135,6 +137,7 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
 
     mTransitButton = mRouterTypes.findViewById(R.id.transit);
     mRulerButton = mRouterTypes.findViewById(R.id.ruler);
+    mAirplaneButton = mRouterTypes.findViewById(R.id.airplane);
 
     mSearchBtn = mRoutingRoot.findViewById(R.id.routing_btn_search);
     mBookmarkBtn = mButtonsLayout.findViewById(R.id.routing_btn_bookmarks);
@@ -349,22 +352,38 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
     setRouterClick(R.id.transit, Router.Transit);
     setRouterClick(R.id.bicycle, Router.Bicycle);
     setRouterClick(R.id.ruler, Router.Ruler);
+    // A flight is a straight-line route that can be started.
+    mRouterTypes.findViewById(R.id.airplane).setOnClickListener(v -> {
+      final boolean wasRuler = RoutingController.get().isRulerRouterType();
+      FlightRouting.setAirplaneRouter(requireContext(), true);
+      onRouterButtonClicked(Router.Ruler);
+      // The router did not change, so nothing else refreshes the labels and the start button.
+      if (wasRuler)
+        updateProgressLabels();
+    });
   }
 
   private void updateTrackFollowMode()
   {
     final RoutingController controller = RoutingController.get();
     final boolean followsTrack = controller.isFollowingTrack();
-    UiUtils.showIf(!followsTrack, mTransitButton, mRulerButton, mDrivingOptionsContainer, mSearchBtn, mBookmarkBtn);
+    UiUtils.showIf(!followsTrack, mTransitButton, mRulerButton, mAirplaneButton, mDrivingOptionsContainer, mSearchBtn,
+                   mBookmarkBtn);
     // Check the follow profile: the user's own Transit or Ruler pick may still be checked, and its radio is hidden now.
     if (followsTrack)
-      mRouterTypes.check(routerToButtonId(controller.getLastRouterType()));
+      mRouterTypes.check(routerToButtonId(controller.getLastRouterType(), false));
     mRoutingBottomMenuController.updateSaveButton();
   }
 
   private void setRouterClick(@IdRes int buttonId, @NonNull Router router)
   {
-    mRouterTypes.findViewById(buttonId).setOnClickListener(v -> onRouterButtonClicked(router));
+    mRouterTypes.findViewById(buttonId).setOnClickListener(v -> {
+      final boolean wasAirplane = FlightRouting.isAirplaneRouter(requireContext());
+      FlightRouting.setAirplaneRouter(requireContext(), false);
+      onRouterButtonClicked(router);
+      if (wasAirplane && router == Router.Ruler)
+        updateProgressLabels();
+    });
   }
 
   private void onRouterButtonClicked(@NonNull Router router)
@@ -400,7 +419,7 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
   }
 
   @IdRes
-  private static int routerToButtonId(@NonNull Router router)
+  private static int routerToButtonId(@NonNull Router router, boolean airplane)
   {
     return switch (router)
     {
@@ -408,7 +427,7 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
       case Pedestrian -> R.id.pedestrian;
       case Transit -> R.id.transit;
       case Bicycle -> R.id.bicycle;
-      case Ruler -> R.id.ruler;
+      case Ruler -> airplane ? R.id.airplane : R.id.ruler;
     };
   }
 
@@ -469,7 +488,7 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
     if (getView() == null)
       return;
 
-    mRouterTypes.check(routerToButtonId(router));
+    mRouterTypes.check(routerToButtonId(router, FlightRouting.isAirplaneRouter(requireContext())));
     updateRoutingOptions(router);
     final RoutingController controller = RoutingController.get();
     // A track rebuild keeps the previous preview, but Start still waits for the new route.
