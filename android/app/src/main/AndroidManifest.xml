@@ -47,6 +47,9 @@
   //-->
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+  <!-- The app updates itself from the releases of this fork, see app.organicmaps.ota. -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
   <queries>
     <intent>
       <action android:name="android.intent.action.TTS_SERVICE"/>
@@ -557,6 +560,10 @@
       android:noHistory="true"
       android:taskAffinity=""
       android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+    <receiver
+      android:name=".ota.ApkInstallReceiver"
+      android:exported="false" />
 
     <receiver android:name=".widget.TrackRecordingWidget"
       android:exported="false"

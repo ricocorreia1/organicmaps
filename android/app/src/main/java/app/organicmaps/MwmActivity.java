@@ -67,6 +67,7 @@ import app.organicmaps.intent.IntentProcessor;
 import app.organicmaps.location.TrackRecordingService;
 import app.organicmaps.maplayer.MapButtonsController;
 import app.organicmaps.maplayer.MapButtonsViewModel;
+import app.organicmaps.ota.OtaUpdatePrompt;
 import app.organicmaps.maplayer.ToggleMapLayerFragment;
 import app.organicmaps.routing.NavigationController;
 import app.organicmaps.routing.NavigationService;
@@ -177,6 +178,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private SearchPageViewModel mSearchPageViewModel;
   private MapButtonsViewModel mMapButtonsViewModel;
   private FlightNavPanel mFlightNavPanel;
+  private OtaUpdatePrompt mOtaUpdatePrompt;
   private MapButtonsController.LayoutMode mPreviousMapLayoutMode;
 
   @Nullable
@@ -547,6 +549,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     mMapButtonsViewModel.getBottomButtonsHeight().observe(this, this::onMapBottomButtonsHeightChange);
     mMapButtonsViewModel.getLayoutMode().observe(this, this::initNavigationButtons);
     mFlightNavPanel = new FlightNavPanel(findViewById(R.id.nav_flight_row));
+    mOtaUpdatePrompt = new OtaUpdatePrompt(this);
     // Bridge search-active state into RoutingPlanViewModel so the routing sheet hides under the search
     // bottom sheet. RoutingPlanFragment stays decoupled from SearchPageViewModel; the activity is the
     // single place that knows about both subsystems.
@@ -1021,6 +1024,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
   protected void onResume()
   {
     super.onResume();
+    // An update is not worth interrupting the navigation.
+    if (mOtaUpdatePrompt != null && !RoutingController.get().isNavigating())
+      mOtaUpdatePrompt.check();
     ThemeSwitcher.INSTANCE.synchronizeApplicationTheme();
     ThemeSwitcher.INSTANCE.synchronizeMapStyle(this, mMapController.isRenderingActive());
     makeNavigationBarTransparentInLightMode();

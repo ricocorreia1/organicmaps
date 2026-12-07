@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ota_update_available">Atualização disponível</string>
+  <string name="ota_update_version">Versão %1$s</string>
+  <string name="ota_update">Atualizar</string>
+  <string name="ota_later">Depois</string>
+  <string name="ota_downloading">Baixando a atualização…</string>
+  <string name="ota_download_failed">Não foi possível baixar a atualização</string>
+  <string name="ota_install_failed">Não foi possível instalar a atualização: %1$s</string>
+</resources>
