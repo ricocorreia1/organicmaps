@@ -17,7 +17,9 @@ import app.organicmaps.R;
 import app.organicmaps.downloader.OnmapDownloader;
 import app.organicmaps.editor.LanguagesFragment;
 import app.organicmaps.editor.ProfileActivity;
+import app.organicmaps.BuildConfig;
 import app.organicmaps.help.HelpActivity;
+import app.organicmaps.ota.OtaUpdatePrompt;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.Router;
 import app.organicmaps.sdk.downloader.MapManager;
@@ -42,6 +44,8 @@ import java.util.Locale;
 
 public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements LanguagesFragment.Listener
 {
+  private OtaUpdatePrompt mOtaUpdatePrompt;
+
   @Override
   protected int getXmlResources()
   {
@@ -75,6 +79,10 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
     initScreenSleepEnabledPrefsCallbacks();
     initShowOnLockScreenPrefsCallbacks();
     initNightNavigationPrefsCallbacks();
+
+    mOtaUpdatePrompt = new OtaUpdatePrompt(requireActivity());
+    getPreference(getString(R.string.pref_ota_check))
+        .setSummary(getString(R.string.ota_installed_version, BuildConfig.VERSION_NAME));
   }
 
   private void updateVoiceInstructionsPrefsSummary()
@@ -150,6 +158,10 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
       else if (key.equals(getString(R.string.pref_help)))
       {
         startActivity(new Intent(requireActivity(), HelpActivity.class));
+      }
+      else if (key.equals(getString(R.string.pref_ota_check)))
+      {
+        mOtaUpdatePrompt.check(true /* manual */);
       }
       else if (key.equals(getString(R.string.pref_map_locale)))
       {

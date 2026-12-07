@@ -524,13 +524,7 @@ public class Utils
   @NonNull
   public static String getDonateUrl(@NonNull Context context)
   {
-    // The same l11n logic as in Framework::GetDonateUrl()
-
-    final String url = Config.getDonateUrl();
-    // Enable donations by default if not Google or Huawei. Replace organicmaps.app/donate/ with localized page.
-    if ((url.isEmpty() && !BuildConfig.FLAVOR.equals("google") && !BuildConfig.FLAVOR.equals("huawei"))
-        || url.endsWith("organicmaps.app/donate/"))
-      return context.getString(R.string.translated_om_site_url) + "donate/";
-    return url;
+    // This fork asks for no donations: an empty URL hides every donation entry of the UI.
+    return "";
   }
 }

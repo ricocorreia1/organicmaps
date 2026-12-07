@@ -55,6 +55,11 @@ object OtaUpdate {
         val notes: String,
     )
 
+    /** Whether the last fetch of the manifest failed, as opposed to finding no newer version. */
+    @Volatile
+    var lastCheckFailed = false
+        private set
+
     private var lastFetchAt = -FETCH_THROTTLE_MS
     private var cached: UpdateInfo? = null
 
@@ -69,9 +74,10 @@ object OtaUpdate {
         if (force || now - lastFetchAt >= FETCH_THROTTLE_MS) {
             lastFetchAt = now
             cached = try {
-                parseManifest(context, fetchManifest())
+                parseManifest(context, fetchManifest()).also { lastCheckFailed = false }
             } catch (e: Exception) {
                 Logger.w(TAG, "Can't check for an update: $e")
+                lastCheckFailed = true
                 null
             }
         }

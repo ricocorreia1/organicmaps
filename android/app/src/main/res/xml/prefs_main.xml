@@ -201,5 +201,11 @@
       app:singleLineTitle="false"
       android:order="1">
     </Preference>
+    <Preference
+      android:key="@string/pref_ota_check"
+      android:title="@string/ota_check_for_updates"
+      app:singleLineTitle="false"
+      android:order="2">
+    </Preference>
   </androidx.preference.PreferenceCategory>
 </androidx.preference.PreferenceScreen>

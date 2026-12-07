@@ -31,18 +31,32 @@ class OtaUpdatePrompt(private val activity: FragmentActivity) : DefaultLifecycle
         activity.lifecycle.addObserver(this)
     }
 
-    /** Offers the published version if it is newer than the installed one. */
-    fun check() {
+    /**
+     * Offers the published version if it is newer than the installed one.
+     * @param manual the user asked for it: the manifest is fetched now, a postponed version is offered
+     * again and the outcome is always reported.
+     */
+    @JvmOverloads
+    fun check(manual: Boolean = false) {
         if (checking || dialog != null)
             return
         checking = true
         val context = activity.applicationContext
+        if (manual)
+            Toast.makeText(context, R.string.ota_checking, Toast.LENGTH_SHORT).show()
         executor.execute {
-            val info = OtaUpdate.checkForUpdate(context)
+            val info = OtaUpdate.checkForUpdate(context, force = manual)
+            val failed = OtaUpdate.lastCheckFailed
             mainHandler.post {
                 checking = false
-                if (info != null && info.versionCode != postponedVersionCode && isResumed() && dialog == null)
+                if (!isResumed() || dialog != null)
+                    return@post
+                if (info != null && (manual || info.versionCode != postponedVersionCode)) {
                     showOffer(info)
+                } else if (manual) {
+                    val message = if (failed) R.string.ota_check_failed else R.string.ota_up_to_date
+                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                }
             }
         }
     }

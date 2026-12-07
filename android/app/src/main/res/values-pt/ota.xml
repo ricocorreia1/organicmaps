@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="ota_check_for_updates">Procurar atualização</string>
+  <string name="ota_installed_version">Versão instalada: %1$s</string>
+  <string name="ota_checking">Procurando atualização…</string>
+  <string name="ota_up_to_date">Você já está na versão mais recente</string>
+  <string name="ota_check_failed">Não foi possível procurar atualizações</string>
   <string name="ota_update_available">Atualização disponível</string>
   <string name="ota_update_version">Versão %1$s</string>
   <string name="ota_update">Atualizar</string>
