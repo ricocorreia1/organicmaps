@@ -59,7 +59,8 @@ done
 # The assets go first: the manifest must never point to a file that is not there yet.
 gh release create "$TAG" "${ASSETS[@]}" --repo "$RELEASES_REPO" --title "$VERSION_NAME" --notes "$NOTES"
 
-NOTES_JSON="$(python -c 'import json, sys; print(json.dumps(sys.argv[1], ensure_ascii=False))' "$NOTES")"
+# Escaped to ASCII: the console encoding must not leak into the manifest.
+NOTES_JSON="$(python -c 'import json, sys; print(json.dumps(sys.argv[1]))' "$NOTES")"
 cat > "$STAGE_DIR/manifest.json" <<EOF
 {
   "applicationId": "$APPLICATION_ID",
